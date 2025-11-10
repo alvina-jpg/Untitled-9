@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pembelajaran Matematika Kelas 5 — FPB & Lingkaran</title>
+<style>
+  :root{
+    --bg: #fff7ff;
+    --sidebar1: #d9b3ff; /* ungu soft */
+    --sidebar2: #ffd6eb; /* pink soft */
+    --accent: #9b6bd7;
+    --card: #ffffff;
+    --text: #2b2b2b;
+    --muted: #6b6b7a;
+    --btn: #8b5fd6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    background:var(--bg);
+    color:var(--text);
+    height:100vh;
+    display:flex;
+    overflow:hidden;
+  }
+
+  /* SIDEBAR */
+  .sidebar{
+    width:300px;
+    background:linear-gradient(180deg,var(--sidebar1),var(--sidebar2));
+    padding:18px;
+    overflow:auto;
+    border-right: 1px solid rgba(0,0,0,0.06);
+  }
+  .brand{
+    text-align:center;color:white;margin-bottom:12px;
+  }
+  .brand h1{margin:0;font-size:18px;letter-spacing:0.6px}
+  .menu-block{margin-top:12px}
+  .menu-title{color:white;font-weight:700;margin:8px 0 6px 0}
+  .menu-item{
+    display:block;
+    background:rgba(255,255,255,0.08);
+    border:none;color:white;text-align:left;padding:10px 12px;border-radius:10px;margin:6px 0;cursor:pointer;
+    font-weight:600;
+  }
+  .menu-item:hover{background:rgba(255,255,255,0.14)}
+  .submenu-list{margin:8px 0 0 8px;display:none}
+  .submenu-list button{
+    display:block;background:transparent;border:none;color:white;text-align:left;padding:8px 8px;border-radius:8px;cursor:pointer;margin:6px 0;font-weight:500;
+  }
+  .submenu-list button:hover{background:rgba(255,255,255,0.06)}
+  .small{font-size:0.86rem;color:rgba(255,255,255,0.9);opacity:0.95;margin-top:6px}
+
+  /* MAIN CONTENT */
+  .main{
+    flex:1; padding:20px; overflow:auto;
+  }
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .topbar h2{margin:0;color:var(--accent)}
+  .card{
+    background:var(--card);border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 6px 18px rgba(0,0,0,0.04);
+  }
+  h3{color:var(--accent);margin-top:8px}
+  p{line-height:1.6}
+  .muted{color:var(--muted);font-size:0.95rem}
+  img.res{max-width:160px;border-radius:8px;display:inline-block;margin-right:8px}
+
+  /* LKPD & answers */
+  .answers{display:none;background:#f7f3ff;border-left:6px solid var(--accent);padding:10px;border-radius:8px;margin-top:10px}
+  .btn{background:var(--btn);color:white;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+  .btn.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .controls{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+
+  /* Quiz */
+  .quiz-q{padding:12px;border-radius:10px;background:#fff;margin-top:10px}
+  .choices button{display:block;width:100%;text-align:left;padding:8px;border-radius:8px;border:1px solid #eee;background:transparent;margin:6px 0;cursor:pointer}
+  .choices button.correct{background:#e6f7ec;border-color:#64c17b}
+  .choices button.wrong{background:#ffe6e6;border-color:#ff7b7b}
+  .score{font-weight:700;color:var(--accent);margin-top:10px}
+
+  /* Responsive */
+  @media (max-width:900px){
+    .sidebar{width:220px}
+  }
+  @media (max-width:700px){
+    body{flex-direction:column}
+    .sidebar{width:100%;height:auto;border-right:none;border-bottom:1px solid rgba(0,0,0,0.06)}
+    .main{height:calc(100vh - 140px);overflow:auto}
+  }
+</style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>Matematika Kelas 5</h1>
+      <div class="small">FPB & Lingkaran — Interaktif</div>
+    </div>
+
+    <!-- Kata Pengantar -->
+    <div class="menu-block">
+      <div class="menu-title">📘 Umum</div>
+      <button class="menu-item" onclick="openSection('kata')">Kata Pengantar</button>
+    </div>
+
+    <!-- Bilangan (FPB) -->
+    <div class="menu-block">
+      <div class="menu-title">🔢 Bilangan (FPB)</div>
+      <button class="menu-item" onclick="toggleSub('subBil')">Buka / Tutup Submenu</button>
+      <div id="subBil" class="submenu-list">
+        <button onclick="openSection('bil-tujuan')">Tujuan Pembelajaran</button>
+        <button onclick="openSection('bil-materi')">Materi (ringkasan)</button>
+        <button onclick="openSection('bil-faktor')">• Pengertian Faktor</button>
+        <button onclick="openSection('bil-fper')">• Faktor Persekutuan</button>
+        <button onclick="openSection('bil-fpb')">• FPB (contoh)</button>
+        <button onclick="openSection('bil-soalcerita')">• Soal Cerita</button>
+        <button onclick="openSection('bil-fprima')">• Faktorisasi Prima</button>
+        <button onclick="openSection('bil-pohon')">• Pohon Faktor</button>
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.08);margin:8px 0">
+        <button onclick="toggleSub('lkpdBil')">LKPD</button>
+        <div id="lkpdBil" class="submenu-list" style="display:none">
+          <button onclick="openSection('bil-lkpd1')">• LKPD 1 (5 soal)</button>
+          <button onclick="openSection('bil-lkpd2')">• LKPD 2 (5 soal)</button>
+        </div>
+        <button onclick="openSection('bil-eval')">Evaluasi (10 soal)</button>
+      </div>
+    </div>
+
+    <!-- Geometri (Lingkaran) -->
+    <div class="menu-block">
+      <div class="menu-title">⭕ Geometri (Lingkaran)</div>
+      <button class="menu-item" onclick="toggleSub('subGeo')">Buka / Tutup Submenu</button>
+      <div id="subGeo" class="submenu-list">
+        <button onclick="openSection('geo-tujuan')">Tujuan Pembelajaran</button>
+        <button onclick="openSection('geo-materi')">Materi (ringkasan)</button>
+        <button onclick="openSection('geo-pengertian')">• Pengertian Lingkaran</button>
+        <button onclick="openSection('geo-sifat')">• Sifat Lingkaran</button>
+        <button onclick="openSection('geo-phi')">• Nilai π (phi)</button>
+        <button onclick="openSection('geo-keliling')">• Keliling Lingkaran</button>
+        <button onclick="openSection('geo-luas')">• Luas Lingkaran</button>
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.08);margin:8px 0">
+        <button onclick="toggleSub('lkpdGeo')">LKPD</button>
+        <div id="lkpdGeo" class="submenu-list" style="display:none">
+          <button onclick="openSection('geo-lkpd1')">• LKPD 1 (5 soal)</button>
+          <button onclick="openSection('geo-lkpd2')">• LKPD 2 (5 soal)</button>
+          <button onclick="openSection('geo-lkpd3')">• LKPD 3 (5 soal)</button>
+        </div>
+        <button onclick="openSection('geo-eval')">Evaluasi (10 soal)</button>
+      </div>
+    </div>
+
+    <div style="margin-top:18px" class="small">Catatan: klik item pada sidebar untuk menampilkan isi di area kanan. Gambar dapat diganti dengan file lokal di folder <code>img/</code>.</div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main" id="main">
+    <div class="topbar">
+      <h2>Selamat belajar — klik menu di kiri</h2>
+      <div class="muted">Interaktif • Tema ungu & pink soft</div>
+    </div>
+
+    <!-- CONTENT SECTIONS (initially Kata Pengantar) -->
+    <section id="kata" class="card">
+      <h3>Kata Pengantar</h3>
+      <p>Selamat datang di bahan ajar Matematika Kelas 5 — topik <strong>Bilangan (FPB)</strong> dan <strong>Geometri (Luas & Keliling Lingkaran)</strong>.  
+      Gunakan sidebar di kiri untuk menavigasi. Setiap sub-bab menampilkan materi ringkas, contoh, LKPD, dan evaluasi interaktif.  
+      Kamu bisa menampilkan kunci jawaban pada LKPD dan mengerjakan evaluasi pilihan ganda untuk melihat skor.</p>
+      <p class="muted">Petunjuk: pada perangkat kecil (HP), sidebar akan berada di atas; klik menu untuk membuka submenu.</p>
+    </section>
+
+    <!-- ========== BILANGAN ========== -->
+    <section id="bil-tujuan" class="card" style="display:none">
+      <h3>Bilangan (FPB) — Tujuan Pembelajaran</h3>
+      <ol>
+        <li>Peserta didik dapat menentukan faktor, faktor persekutuan dan FPB dengan tepat. (C3)</li>
+        <li>Peserta didik dapat memecahkan masalah FPB dalam soal cerita kehidupan sehari-hari dengan tepat. (C4)</li>
+        <li>Peserta didik dapat menunjukkan hasil yang berkaitan FPB dengan penuh percaya diri. (P3)</li>
+      </ol>
+    </section>
+
+    <section id="bil-materi" class="card" style="display:none">
+      <h3>Materi — Ringkasan FPB</h3>
+      <p>FPB (Faktor Persekutuan Terbesar) membantu kita membagi barang menjadi kelompok sama besar tanpa sisa. Materi ini meliputi:</p>
+      <ul>
+        <li>Pengertian faktor</li>
+        <li>Faktor persekutuan</li>
+        <li>FPB</li>
+        <li>Faktorisasi prima & pohon faktor</li>
+        <li>Penerapan dalam soal cerita</li>
+      </ul>
+    </section>
+
+    <section id="bil-faktor" class="card" style="display:none">
+<main>
+    <h2>Pengertian Faktor</h2>
+    <p>
+      <strong>Faktor</strong> adalah bilangan-bilangan bulat positif yang dapat membagi habis suatu bilangan lain, 
+      sehingga hasilnya adalah bilangan bulat.
+    </p>
+
+    <div class="example">
+      <h3>Contoh Soal:</h3>
+      <p><strong>Tentukan faktor dari bilangan 6 dan 9</strong></p>
+
+      <h4>Penyelesaian:</h4>
+      <p><strong>Faktor dari 6</strong></p>
+      <ul>
+        <li>6 ÷ 1 = 6</li>
+        <li>6 ÷ 2 = 3</li>
+        <li>6 ÷ 3 = 2</li>
+        <li>6 ÷ 6 = 1</li>
+      </ul>
+      <p><strong>Faktor dari 6 adalah 1, 2, 3, dan 6</strong></p>
+
+      <p><strong>Faktor dari 9</strong></p>
+      <ul>
+        <li>9 ÷ 1 = 9</li>
+        <li>9 ÷ 3 = 3</li>
+        <li>9 ÷ 9 = 1</li>
+      </ul>
+      <p><strong>Faktor dari 9 adalah 1, 3, dan 9</strong></p>
+    </div>
+
+    <a href="index.html" class="back-btn">⬅ Kembali ke Menu Utama</a>
+  </main>
+
+</body>
+</html>
+    </section>
+
+    <section id="bil-fper" class="card" style="display:none">
+      <h3>Faktor Persekutuan</h3>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faktor Persekutuan</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e3f2fd; /* biru muda */
+    margin: 20px;
+    line-height: 1.6;
+}
+
+h2 {
+    color: #1565c0; /* biru tua */
+}
+
+ul {
+    margin-left: 20px;
+}
+
+img {
+    margin-top: 20px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<h2>Faktor Persekutuan</h2>
+<p>Faktor persekutuan adalah faktor-faktor yang sama dari dua bilangan atau lebih.</p>
+
+<h3>Contoh Soal:</h3>
+<p>Tentukan faktor persekutuan dari bilangan 4 dan 8</p>
+
+<h3>Penyelesaian:</h3>
+<p><strong>Faktor dari bilangan 4 dan 8:</strong></p>
+<ul>
+    <li>4 ÷ 1 = 4 &nbsp;&nbsp;&nbsp;&nbsp; - &nbsp;&nbsp;&nbsp;&nbsp;8 ÷ 1 = 8</li>
+    <li>4 ÷ 2 = 2 &nbsp;&nbsp;&nbsp;&nbsp; - &nbsp;&nbsp;&nbsp;&nbsp;8 ÷ 2 = 4</li>
+    <li>4 ÷ 4 = 1 &nbsp;&nbsp;&nbsp;&nbsp; - &nbsp;&nbsp;&nbsp;&nbsp;8 ÷ 4 = 2</li>
+    <li>8 ÷ 8 = 1</li>
+</ul>
+
+<p>Faktor dari bilangan 4 adalah 1, 2, dan 4</p>
+<p>Faktor dari bilangan 8 adalah 1, 2, 4, dan 8</p>
+<p>Jadi faktor yang sama (faktor persekutuan) dari 4 dan 8 adalah <strong>1, 2, dan 4</strong></p>
+
+<img src="images/faktor_persekutuan_4_8.png" alt="Diagram Faktor Persekutuan 4 dan 8">
+
+</body>
+</html>
+    </section>
+
+    <section id="bil-fprima" class="card" style="display:none">
+      <h3>Faktorisasi Prima</h3>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faktorisasi Prima</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e3f2fd; /* biru muda */
+    margin: 20px;
+    line-height: 1.6;
+}
+
+h2 {
+    color: #0d47a1; /* biru tua */
+}
+
+h3 {
+    color: #1565c0;
+}
+
+p {
+    margin: 10px 0;
+}
+
+.code-block {
+    background-color: #bbdefb;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+    white-space: pre-wrap;
+}
+</style>
+</head>
+<body>
+
+<h2>Faktorisasi Prima</h2>
+
+<p>Faktorisasi prima adalah proses menguraikan suatu bilangan menjadi perkalian faktor-faktornya yang semuanya adalah bilangan prima. Bilangan prima adalah bilangan yang hanya memiliki dua faktor, yaitu 1 dan bilangan itu sendiri, seperti 2, 3, 5, 7, 11, 13, 17, dan seterusnya. Faktorisasi prima yaitu bilangan-bilangan prima penyusun suatu bilangan komposit.</p>
+
+<h3>Contoh Soal:</h3>
+<p>Tentukan faktorisasi prima dari bilangan 8.</p>
+
+<div class="code-block">
+8 = 2 × 2 × 2
+8 = 2³
+
+Jadi, faktorisasi prima dari 8 adalah 2³
+</div>
+
+</body>
+</html>
+
+    </section>
+
+    <section id="bil-pohon" class="card" style="display:none">
+      <h3>Pohon Faktor (visual sederhana)</h3>
+      <p>Pohon faktor menguraikan sampai semua faktor adalah prima. <strong>Contoh FPB 4 dan 6:</strong></p>
+      <div class="muted">
+        <p>4 → 2 × 2 → faktorisasi: 2²<br>6 → 2 × 3 → faktorisasi: 2 × 3 → faktor prima persekutuan: 2 → FPB = 2</p>
+        <!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soal Cerita FPB</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e1f5fe; /* biru muda */
+    margin: 20px;
+    line-height: 1.6;
+}
+
+h2 {
+    color: #0277bd; /* biru tua */
+}
+
+h3 {
+    color: #01579b;
+}
+
+ul {
+    margin-left: 20px;
+}
+
+p {
+    margin: 10px 0;
+}
+
+.code-block {
+    background-color: #b3e5fc;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+    white-space: pre-wrap;
+}
+</style>
+</head>
+<body>
+
+<h2>Soal Cerita: Faktor Persekutuan Terbesar (FPB)</h2>
+<section id="bil-fpb" class="card" style="display:none">
+  <h3>Faktor Persekutuan Terbesar (FPB)</h3>
+  <p><strong>FPB</strong> adalah bilangan terbesar yang dapat membagi habis dua bilangan atau lebih tanpa sisa.</p>
+
+  <h4>Contoh Soal 1:</h4>
+  <p>Tentukan FPB dari 12 dan 18.</p>
+  <p><strong>Penyelesaian:</strong></p>
+  <ul>
+    <li>Faktor 12: 1, 2, 3, 4, 6, 12</li>
+    <li>Faktor 18: 1, 2, 3, 6, 9, 18</li>
+    <li>Faktor persekutuan: 1, 2, 3, 6</li>
+    <li><strong>FPB = 6</strong></li>
+  </ul>
+
+  <h4>Contoh Soal 2 (Soal Cerita):</h4>
+  <p>Ibu ingin membagi 6 permen dan 8 kelereng ke beberapa anak agar tiap anak mendapatkan jumlah sama banyak. Berapa anak maksimal?</p>
+  <p><strong>Penyelesaian:</strong></p>
+  <ul>
+    <li>Faktor 6: 1, 2, 3, 6</li>
+    <li>Faktor 8: 1, 2, 4, 8</li>
+    <li>Faktor persekutuan: 1, 2 → FPB = 2</li>
+    <li>Maka maksimal anak = 2</li>
+  </ul>
+
+  <h4>Catatan:</h4>
+  <p>FPB bisa dicari dengan daftar faktor, faktorisasi prima, atau pohon faktor. Semua cara akan memberikan hasil sama.</p>
+</section>
+<p>Ibu ingin membagi 6 butir permen cokelat dan 8 butir kelereng kepada beberapa anak secara adil. Setiap anak harus mendapatkan jumlah permen cokelat yang sama banyak dan jumlah kelereng yang sama banyak juga. Berapa paling banyak anak yang bisa mendapatkan permen cokelat dan kelereng tersebut?</p>
+
+<h3>Penyelesaian:</h3>
+
+<h4>Cara 1</h4>
+<p>Untuk mencari jumlah anak paling banyak, kita perlu mencari Faktor Persekutuan Terbesar (FPB) dari 6 dan 8.</p>
+<div class="code-block">
+Faktor dari 6 adalah: 1, 2, 3, 6
+Faktor dari 8 adalah: 1, 2, 4, 8
+Faktor persekutuan dari 6 dan 8: 1, 2
+FPB dari 6 dan 8 = 2
+
+Jadi paling banyak anak yang bisa mendapatkan permen dan kelereng adalah 2 anak.
+
+6 ÷ 2 = 3 permen cokelat
+8 ÷ 2 = 4 kelereng
+
+Maka setiap anak akan mendapatkan 3 permen cokelat dan 4 kelereng.
+</div>
+
+<h4>Cara 2 (Menggunakan Pohon Faktor)</h4>
+<div class="code-block">
+6 = 2 x 3
+8 = 2 x 2 x 2
+
+Faktor persekutuan yang sama adalah 2
+Ambil pangkat terkecil yaitu 2^1 = 2
+
+FPB dari 6 dan 8 = 2
+
+Jadi paling banyak anak yang bisa mendapatkan permen dan kelereng adalah 2 anak.
+
+6 ÷ 2 = 3 permen cokelat
+8 ÷ 2 = 4 kelereng
+
+Maka setiap anak akan mendapatkan 3 permen cokelat dan 4 kelereng.
+</div>
+
+</body>
+</html>
+      </div>
+      
+    </section>
+
+    <!-- LKPD Bilangan -->
+    <section id="bil-lkpd1" class="card" style="display:none">
+      <h3>LKPD 1 — FPB (5 soal)</h3>
+      <ol>
+        <li>Tentukan faktor dari 12 dan 18.</li>
+        <li>Tentukan FPB dari 14 dan 21.</li>
+        <li>Faktorisasi prima dari 36.</li>
+        <li>Berapa FPB dari 8 dan 12?</li>
+        <li>Soal cerita: Ibu punya 15 kue dan 20 biskuit, ingin dibagi ke beberapa anak sama banyak. Berapa maksimal anak?</li>
+      </ol>
+      <div class="controls">
+        <button class="btn" onclick="toggleAnswers('ansBil1')">Tampilkan Kunci Jawaban</button>
+        <button class="btn secondary" onclick="openSection('bil-lkpd2')">Ke LKPD 2</button>
+      </div>
+      <div id="ansBil1" class="answers">
+        <ol>
+          <li>Faktor 12: 1,2,3,4,6,12; Faktor 18: 1,2,3,6,9,18</li>
+          <li>FPB(14,21)=7</li>
+          <li>36 = 2 × 2 × 3 × 3 = 2² × 3²</li>
+          <li>FPB(8,12)=4</li>
+          <li>FPB(15,20)=5 → 5 anak</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="bil-lkpd2" class="card" style="display:none">
+      <h3>LKPD 2 — FPB (5 soal)</h3>
+      <ol>
+        <li>Tentukan FPB dari 20 dan 30.</li>
+        <li>Faktorisasi prima 45.</li>
+        <li>Soal: Siti memiliki 18 pensil dan 24 penghapus. Kelompok maksimal?</li>
+        <li>FPB dari 9 dan 15.</li>
+        <li>Buat pohon faktor untuk bilangan 48 (tulis faktorisasinya).</li>
+      </ol>
+      <div class="controls">
+        <button class="btn" onclick="toggleAnswers('ansBil2')">Tampilkan Kunci Jawaban</button>
+        <button class="btn secondary" onclick="openSection('bil-eval')">Ke Evaluasi</button>
+      </div>
+      <div id="ansBil2" class="answers">
+        <ol>
+          <li>FPB(20,30)=10</li>
+          <li>45 = 3 × 3 × 5 = 3² × 5</li>
+          <li>FPB(18,24)=6 → 6 kelompok</li>
+          <li>FPB(9,15)=3</li>
+          <li>48 = 2 × 2 × 2 × 2 × 3 = 2⁴ × 3</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="bil-eval" class="card" style="display:none">
+      <h3>Evaluasi FPB — 10 soal (pilihan ganda)</h3>
+      <div id="quizBil"></div>
+      <div class="controls">
+        <button class="btn" onclick="submitQuiz('bil')">Submit Jawaban</button>
+        <button class="btn secondary" onclick="resetQuiz('bil')">Reset</button>
+      </div>
+      <div id="scoreBil" class="score"></div>
+    </section>
+
+    <!-- ========== GEOMETRI ========== -->
+    <section id="geo-tujuan" class="card" style="display:none">
+      <h3>Geometri — Tujuan Pembelajaran</h3>
+      <ol>
+        <li>Peserta didik dapat menentukan luas lingkaran dengan tepat. (C3)</li>
+        <li>Peserta didik dapat menentukan keliling lingkaran dengan tepat. (C3)</li>
+        <li>Peserta didik dapat memecahkan soal cerita luas & keliling. (C4)</li>
+        <li>Peserta didik dapat menunjukkan hasil berkaitan luas & keliling dengan tepat. (P3)</li>
+      </ol>
+    </section>
+
+    <section id="geo-materi" class="card" style="display:none">
+      <h3>Materi — Ringkasan Lingkaran</h3>
+      <ul>
+        <li>Pengertian lingkaran</li>
+        <li>Sifat-sifat (pusat, jari-jari, diameter, busur, tali busur, juring, tembereng, apotema)</li>
+        <li>Nilai π: 22/7 (jika kelipatan 7) atau 3,14 (lainnya)</li>
+        <li>Rumus keliling: K = 2πr atau K = πd</li>
+        <li>Rumus luas: L = πr²</li>
+      </ul>
+    </section>
+
+    <section id="geo-pengertian" class="card" style="display:none">
+      <h3>Pengertian Lingkaran</h3>
+      <p>Lingkaran adalah himpunan titik-titik pada bidang yang berjarak sama dari satu titik pusat.</p>
+      <div>
+        <img class="res" src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Clock_icon.svg" alt="Jam">
+        <img class="res" src="https://upload.wikimedia.org/wikipedia/commons/5/55/Pizza_%281%29.jpg" alt="Pizza">
+        <img class="res" src="https://upload.wikimedia.org/wikipedia/commons/9/98/Car-wheels-2.jpg" alt="Roda">
+        <img class="res" src="https://upload.wikimedia.org/wikipedia/commons/8/84/Indonesian_1000_rupiah_coin_2000_rev.jpg" alt="Koin">
+      </div>
+    </section>
+
+    <section id="geo-sifat" class="card" style="display:none">
+      <h3>Sifat Lingkaran</h3>
+      <ul>
+        <li><b>Titik pusat</b> — titik di tengah lingkaran.</li>
+        <li><b>Jari-jari (r)</b> — garis dari pusat ke tepi.</li>
+        <li><b>Diameter (d)</b> — garis yang melewati pusat; d = 2 × r.</li>
+        <li><b>Busur, tali busur, juring, tembereng, apotema</b> — penjelasan singkat pada masing-masing.</li>
+      </ul>
+    </section>
+
+    <section id="geo-phi" class="card" style="display:none">
+      <h3>Nilai π (phi)</h3>
+      <p>π = K / d. Aturan praktis: gunakan <b>22/7</b> jika r atau d kelipatan 7; jika tidak, gunakan <b>3,14</b>.</p>
+    </section>
+
+    <section id="geo-keliling" class="card" style="display:none">
+      <h3>Keliling Lingkaran</h3>
+      <p>Rumus: <b>K = 2 × π × r</b> atau <b>K = π × d</b>.</p>
+      <div class="muted">
+        <p>Contoh: r = 10 cm (π = 3,14) → K = 2 × 3,14 × 10 = <b>62,8 cm</b>.</p>
+      </div>
+    </section>
+
+    <section id="geo-luas" class="card" style="display:none">
+      <h3>Luas Lingkaran</h3>
+      <p>Rumus: <b>L = π × r²</b>. Dengan pemahaman juring → menyerupai persegi panjang berdimensi πr × r → luas = πr².</p>
+      <div class="muted">
+        <p>Contoh: r = 20 cm → L = 3,14 × 20 × 20 = <b>1256 cm²</b>.</p>
+      </div>
+      <h4>Soal cerita (Pak Budi)</h4>
+      <p>Diket: d = 14 m → r = 7 m (kelipatan 7 → π = 22/7). Luas = (22/7) × 7 × 7 = 154 m². Biaya Rp25.000/m² → total Rp 3.850.000.</p>
+    </section>
+
+    <!-- LKPD Geometri -->
+    <section id="geo-lkpd1" class="card" style="display:none">
+      <h3>LKPD 1 — Lingkaran (5 soal)</h3>
+      <ol>
+        <li>Hitung keliling lingkaran r = 7 cm (gunakan π yang tepat).</li>
+        <li>Hitung luas lingkaran r = 14 cm.</li>
+        <li>Jika d = 28 m, berapa kelilingnya?</li>
+        <li>Sebutkan 3 benda di rumah yang berbentuk lingkaran.</li>
+        <li>Jika keliling = 31,4 m dan π = 3,14, berapa diameternya?</li>
+      </ol>
+      <div class="controls">
+        <button class="btn" onclick="toggleAnswers('ansGeo1')">Tampilkan Kunci Jawaban</button>
+      </div>
+      <div id="ansGeo1" class="answers">
+        <ol>
+          <li>K = 2 × (22/7) × 7 = 44 cm</li>
+          <li>L = (22/7) × 14 × 14 = 616 cm²</li>
+          <li>d=28 → K=(22/7)×28=88 m</li>
+          <li>Contoh: jam, pizza, roda, koin</li>
+          <li>d = K / π = 31,4 / 3,14 = 10 m</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="geo-lkpd2" class="card" style="display:none">
+      <h3>LKPD 2 — Lingkaran (5 soal)</h3>
+      <ol>
+        <li>Luas lingkaran r = 10 cm (π=3,14)</li>
+        <li>Keliling lingkaran d = 21 cm (pilih π tepat)</li>
+        <li>Jika r = 3,5 m, gunakan π = ? dan hitung keliling</li>
+        <li>Buat gambar juring sederhana (tulis langkah)</li>
+        <li>Jika luas = 154 m² dan π = 22/7, tentukan r</li>
+      </ol>
+      <div class="controls"><button class="btn" onclick="toggleAnswers('ansGeo2')">Tampilkan Kunci Jawaban</button></div>
+      <div id="ansGeo2" class="answers">
+        <ol>
+          <li>L = 3,14 × 10 × 10 = 314 cm²</li>
+          <li>d=21 → d kelipatan 7? 21 yes → π=22/7 → K=(22/7)×21=66 cm</li>
+          <li>r=3.5 (kelipatan 0.5 bukan kelipatan 7) → π=3,14 → K=2×3,14×3.5≈21.98 m</li>
+          <li>— contoh langkah menggambar juring —</li>
+          <li>154 = (22/7)×r² → r² = 154 × (7/22) = 49 → r = 7 m</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="geo-lkpd3" class="card" style="display:none">
+      <h3>LKPD 3 — Lingkaran (5 soal)</h3>
+      <ol>
+        <li>Hitung luas lingkaran d = 14 m (π=22/7)</li>
+        <li>Jika r = 12 cm, hitung keliling (π=3,14)</li>
+        <li>Sebuah roda berputar sekali menempuh jarak 6,28 m, tentukan r (π=3,14)</li>
+        <li>Hitung Luas lingkaran r = 5 cm</li>
+        <li>Soal cerita: Buat soal nyata tentang pagar keliling lingkaran</li>
+      </ol>
+      <div class="controls"><button class="btn" onclick="toggleAnswers('ansGeo3')">Tampilkan Kunci Jawaban</button></div>
+      <div id="ansGeo3" class="answers">
+        <ol>
+          <li>d=14 → r=7 → L=(22/7)×7×7=154 m²</li>
+          <li>K=2×3,14×12=75,36 cm</li>
+          <li>K = 2πr = 6,28 → r = 6,28 / (2×3,14) = 1 m</li>
+          <li>L = 3,14×5×5 = 78,5 cm²</li>
+          <li>— contoh solusi —</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="geo-eval" class="card" style="display:none">
+      <h3>Evaluasi Lingkaran — 10 soal (pilihan ganda)</h3>
+      <div id="quizGeo"></div>
+      <div class="controls">
+        <button class="btn" onclick="submitQuiz('geo')">Submit Jawaban</button>
+        <button class="btn secondary" onclick="resetQuiz('geo')">Reset</button>
+      </div>
+      <div id="scoreGeo" class="score"></div>
+    </section>
+
+  </main>
+
+<script>
+/* Sidebar toggles */
+function toggleSub(id){
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+/* Open a content section, hide others */
+function openSection(id){
+  document.querySelectorAll('main .card').forEach(c=>c.style.display='none');
+  const el = document.getElementById(id);
+  if(el) el.style.display = 'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* Toggle answers */
+function toggleAnswers(id){
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+/* ===== QUIZ DATA for Bilangan and Geometri ===== */
+/* Bilangan quiz (10 soal) */
+const quizBil = [
+  {q:"Faktor persekutuan dari 6 dan 9 adalah...", opts:["1","3","6"], a:1},
+  {q:"FPB dari 6 dan 8 adalah...", opts:["1","2","4"], a:1},
+  {q:"Faktor dari 12 termasuk...", opts:["5","3","7"], a:1},
+  {q:"FPB dari 14 dan 21 adalah...", opts:["7","14","3"], a:0},
+  {q:"FPB dari 18 dan 24 adalah...", opts:["6","12","9"], a:0},
+  {q:"Faktorisasi prima 45 = ...", opts:["3x3x5","2x2x5","5x5x2"], a:0},
+  {q:"FPB dari 20 dan 30 adalah...", opts:["5","10","20"], a:1},
+  {q:"Faktor persekutuan dari 4 dan 8 adalah...", opts:["1,2","2,4","4,8"], a:1},
+  {q:"FPB dari 9 dan 15 adalah...", opts:["3","5","9"], a:0},
+  {q:"Faktorisasi prima 36 adalah...", opts:["2x2x3x3","2x3x6","3x3x4"], a:0}
+];
+
+/* Geometri quiz (10 soal) */
+const quizGeo = [
+  {q:"Rumus luas lingkaran adalah...", opts:["π × r²","2 × π × r","π × d"], a:0},
+  {q:"Rumus keliling adalah...", opts:["π × d","π × r²","r × d"], a:0},
+  {q:"Jika r=7 (kelipatan 7) gunakan π = ...", opts:["3,14","22/7","2"], a:1},
+  {q:"Keliling lingkaran r=10 cm (π=3,14) = ...", opts:["62,8 cm","31,4 cm","100 cm"], a:0},
+  {q:"Luas lingkaran r=20 cm (π=3,14) = ...", opts:["1256 cm²","400 cm²","314 cm²"], a:0},
+  {q:"Jika d=28 dan π=22/7, keliling = ...", opts:["88 m","62,8 m","44 m"], a:0},
+  {q:"Jika K=31,4 dan π=3,14, maka d = ...", opts:["10","5","20"], a:0},
+  {q:"Hubungan diameter & jari-jari: d = ...", opts:["r/2","2 × r","r × r"], a:1},
+  {q:"Jika r=14 cm dan π=22/7, luas = ...", opts:["616 cm²","1232 cm²","308 cm²"], a:0},
+  {q:"Nilai π yang sering dipakai selain 22/7 adalah ...", opts:["3,14","2,14","1,57"], a:0}
+];
+
+/* render quiz */
+function renderQuiz(which){
+  const target = (which==='bil')?document.getElementById('quizBil'):document.getElementById('quizGeo');
+  const data = (which==='bil')?quizBil:quizGeo;
+  target.innerHTML = '';
+  data.forEach((it,i)=>{
+    const dom = document.createElement('div'); dom.className='quiz-q';
+    dom.innerHTML = `<div><strong>Soal ${i+1}.</strong> ${it.q}</div>`;
+    const choices = document.createElement('div'); choices.className='choices';
+    it.opts.forEach((opt,j)=>{
+      const btn = document.createElement('button');
+      btn.textContent = opt;
+      btn.onclick = ()=> {
+        // mark chosen
+        const all = choices.querySelectorAll('button'); all.forEach(b=>b.classList.remove('selected'));
+        btn.classList.add('selected'); btn.setAttribute('data-ans', j);
+      };
+      choices.appendChild(btn);
+    });
+    dom.appendChild(choices);
+    target.appendChild(dom);
+  });
+}
+
+renderQuiz('bil'); renderQuiz('geo');
+
+/* submit and score */
+function submitQuiz(which){
+  const data = (which==='bil')?quizBil:quizGeo;
+  const container = (which==='bil')?document.getElementById('quizBil'):document.getElementById('quizGeo');
+  let score = 0;
+  data.forEach((it,i)=>{
+    const qDiv = container.children[i];
+    const btns = qDiv.querySelectorAll('button');
+    let chosen = -1;
+    btns.forEach(b=>{
+      if(b.classList.contains('selected')) chosen = parseInt(b.getAttribute('data-ans'),10);
+      b.classList.remove('correct','wrong');
+    });
+    if(chosen === it.a){ score++; btns[chosen].classList.add('correct'); }
+    else {
+      if(chosen >= 0) btns[chosen].classList.add('wrong');
+      btns[it.a].classList.add('correct');
+    }
+  });
+  const scoreEl = (which==='bil')?document.getElementById('scoreBil'):document.getElementById('scoreGeo');
+  scoreEl.textContent = `Skor kamu: ${score} / ${data.length}`;
+  scoreEl.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* reset quiz */
+function resetQuiz(which){
+  if(which==='bil'){ renderQuiz('bil'); document.getElementById('scoreBil').textContent=''; }
+  else { renderQuiz('geo'); document.getElementById('scoreGeo').textContent=''; }
+}
+
+/* init open kata */
+openSection('kata');
+</script>
+
+</body>
+</html>
